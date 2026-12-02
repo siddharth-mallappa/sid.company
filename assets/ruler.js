@@ -32,7 +32,9 @@
       if (!k) { el.classList.remove('active'); clearInterval(timer); return; }
       var d = data[k];
       nameEl.textContent = d.name; snameEl.textContent = d.name; descEl.textContent = d.desc; tagsEl.textContent = d.tags || '';
-      thumbsEl.innerHTML = d.thumbs || ''; cycle();
+      // keep the thumbnail slot the same size for every step: a placeholder when there's nothing to show
+      thumbsEl.innerHTML = d.thumbs || '<span class="rl-th blank">' + (k.charAt(0) === 'm' ? '' : 'No examples on the site yet') + '</span>';
+      cycle();
       if (d.href) { card.setAttribute('href', d.href); card.removeAttribute('aria-disabled'); }
       else { card.removeAttribute('href'); card.setAttribute('aria-disabled', 'true'); }
       el.classList.add('active'); el.classList.toggle('linked', !!d.href);
@@ -40,11 +42,11 @@
       var a = anchor[k], r = row.getBoundingClientRect(), b = a.getBoundingClientRect();
       var x = b.left + b.width / 2 - r.left, w = card.offsetWidth, W = el.clientWidth;
       if (a.classList.contains('rl-n')) x = a.classList.contains('rl-n') && x > W / 2 ? b.right - r.left : b.left - r.left;
-      var flip = x + w > W;                       // near the right end: the caption ends at the line instead
-      var left = flip ? Math.max(0, x - w) : x;
-      el.classList.toggle('flip', flip);
+      // Anchor slides smoothly from the caption's left edge (start of the line) to its right edge (end of the line).
+      // No left/right flip, so nothing inside the caption jumps as you cross the middle.
+      var f = W ? x / W : 0, left = Math.min(Math.max(0, x - w * f), Math.max(0, W - w));
       card.style.transform = 'translateX(' + left + 'px)';
-      var nw = nameEl.offsetWidth, nl = flip ? Math.max(0, x - nw) : Math.min(x, Math.max(0, W - nw));
+      var nw = nameEl.offsetWidth, nl = Math.min(Math.max(0, x - nw * f), Math.max(0, W - nw));
       nameEl.style.transform = 'translateX(' + nl + 'px)';
     }
     function at(clientX) {

@@ -733,3 +733,36 @@ body:has(.dismiss:hover) .card { left: 48px; box-shadow: 0 12px 52px rgba(0,0,0,
 .rl-tags { font-family: var(--sans); font-size: 13px; color: var(--muted); }
 .ruler + * , .lede + .sec { margin-top: 2.5rem; }
 @media (max-width: 760px) { .rl-cap { height: 214px; } .rl-thumbs { width: 176px; top: auto; } }
+
+/* ---------- layout-shift fixes ---------- */
+/* Fallback faces tuned to Inter / JetBrains Mono metrics, so text doesn't reflow when the web fonts arrive */
+@font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 107.12%; ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; }
+@font-face { font-family: "JetBrains Mono Fallback"; src: local("Courier New"), local("Liberation Mono"), local("Courier");
+  size-adjust: 100%; ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; }
+:root {
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Inter Fallback", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "SF Mono", Menlo, monospace;
+}
+/* Images carry width/height from the build; let CSS widths scale them while keeping that aspect ratio */
+img { height: auto; }
+/* Keep the scrollbar's space reserved, so locking scroll when a card opens never changes the page width */
+html { scrollbar-gutter: stable; }
+/* Handwritten titles: fixed leading, so the handwriting font arriving can't change their height */
+.label { line-height: 24px; }
+/* Ruler: 0 / 1 / 10 get fixed widths, so the handwriting font arriving can't nudge the line */
+.rl-n { box-sizing: content-box; width: 1.1em; text-align: center; }
+.rl-n:first-child { text-align: left; } .rl-n:last-child { width: 1.3em; text-align: right; }
+/* Ruler caption: the thumbnail slot never collapses; a same-size placeholder stands in when there's nothing to show */
+.rl-thumbs:empty { display: block; }
+.rl-th.blank { opacity: 1; display: grid; place-items: center; font-size: 12px; color: var(--muted); background: var(--card); box-shadow: none; }
+/* Theme toggle: wide enough for both "Dark" and "Light", so the links beside it never slide */
+button.theme { min-width: 2.6em; text-align: right; }
+.top nav button.theme { min-width: 5ch; } /* monospace: 5 characters fits "Light" exactly */
+.side-foot button.theme { text-align: left; }
+/* the back strip's 8px peek waits for a real pointer move (see app.js), so a stale hover can't nudge the card on load */
+@media (min-width: 761px) {
+  html:not(.pointer-live) body:has(.dismiss:hover) .dismiss { width: 40px; }
+  html:not(.pointer-live) body:has(.dismiss:hover) .card { left: 40px; box-shadow: 0 8px 40px rgba(0,0,0,.12); }
+  :root[data-theme="dark"]:not(.pointer-live) body:has(.dismiss:hover) .card { box-shadow: 0 8px 40px rgba(0,0,0,.4); }
+}

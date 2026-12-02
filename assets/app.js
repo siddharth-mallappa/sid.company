@@ -3,6 +3,9 @@
    - Close (strip beside the card, Esc, swipe down, browser back): the card slides away; the homepage never moved.
    - A direct link to a project shows the card over the homepage; closing it reveals that homepage in place. */
 (function () {
+  // Hover effects that move layout (the back strip's peek) only respond after the pointer has really moved,
+  // so a hover state left over from the unstyled first paint can't slide the card on load.
+  document.addEventListener('pointermove', function () { document.documentElement.classList.add('pointer-live'); }, { once: true, passive: true });
   var root = document.documentElement;
   var mqMobile = matchMedia('(max-width: 760px)');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
