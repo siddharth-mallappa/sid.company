@@ -766,3 +766,56 @@ button.theme { min-width: 2.6em; text-align: right; }
   html:not(.pointer-live) body:has(.dismiss:hover) .card { left: 40px; box-shadow: 0 8px 40px rgba(0,0,0,.12); }
   :root[data-theme="dark"]:not(.pointer-live) body:has(.dismiss:hover) .card { box-shadow: 0 8px 40px rgba(0,0,0,.4); }
 }
+
+/* ---------- work cards (inside project cards) ---------- */
+.wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; margin-top: 22px; }
+.wcard { appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left;
+  display: flex; flex-direction: column; cursor: pointer; min-width: 0; }
+.wframe { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden;
+  background: rgba(0, 0, 0, .06); transition: background .3s ease; }
+:root[data-theme="dark"] .wframe { background: rgba(255, 255, 255, .06); }
+.wcard:hover .wframe { background: rgba(0, 0, 0, .09); }
+:root[data-theme="dark"] .wcard:hover .wframe { background: rgba(255, 255, 255, .09); }
+.wshot { position: absolute; left: 9%; right: 9%; top: 50%; aspect-ratio: 16 / 9; transform: translateY(-50%);
+  border-radius: 6px; overflow: hidden; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.14);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.wcard:hover .wshot { transform: translateY(-50%) scale(1.02); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 16px 40px rgba(0,0,0,.2); }
+.wshot img, .wshot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.wshot video { opacity: 0; transition: opacity .3s ease; }
+.wcard.playing .wshot video { opacity: 1; }
+.wshot.tile { display: grid; place-items: center; }
+.wshot.tile img { position: static; width: 18%; height: auto; object-fit: contain; }
+.wview { position: absolute; left: var(--mx, 50%); top: var(--my, 50%); transform: translate(-50%, -150%); pointer-events: none;
+  padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.92); color: #1C1A14; font-size: 12px; line-height: 1.2;
+  box-shadow: 0 4px 14px rgba(0,0,0,.14); opacity: 0; transition: opacity .15s ease; white-space: nowrap; }
+.wgo { position: absolute; top: 10px; right: 12px; font-size: 13px; color: var(--muted); opacity: 0; transition: opacity .2s ease; }
+.wcard:hover .wview, .wcard:hover .wgo { opacity: 1; }
+@media (hover: none) { .wview { display: none; } .wgo { opacity: .7; } }
+.wmeta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 0 2px; }
+.wtitle { font-size: 16px; font-weight: 500; line-height: 1.35; color: var(--fg); }
+.wtags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; flex: none; }
+.wtags span { font-size: 10px; line-height: 1.5; padding: 1px 6px; border-radius: 4px; background: rgba(0,0,0,.05); color: rgba(0,0,0,.45); white-space: nowrap; }
+:root[data-theme="dark"] .wtags span { background: rgba(255,255,255,.07); color: rgba(255,255,255,.5); }
+.wdesc { margin-top: 4px; padding: 0 2px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.wcard:focus-visible { outline: none; } .wcard:focus-visible .wframe { outline: 2px solid var(--fg); outline-offset: 3px; }
+@media (max-width: 760px) { .wgrid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* full-screen view of one piece */
+.wdlg { width: min(1100px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 0;
+  border-radius: 12px; background: var(--bg); color: var(--fg); box-shadow: 0 30px 80px rgba(0,0,0,.35); overflow: auto; overscroll-behavior: contain; }
+.wdlg::backdrop { background: rgba(20, 18, 10, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.wdlg[open] { animation: wdlg-in .32s cubic-bezier(.2,.8,.2,1); }
+@keyframes wdlg-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+.wdlg-in { padding: 36px 40px 40px; }
+.wdlg-head { max-width: 40rem; margin-bottom: 22px; }
+.wdlg-head h3 { margin: 0; font-size: 20px; font-weight: 500; }
+.wdlg-head p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.wdlg-head .wtags { justify-content: flex-start; margin-top: 10px; }
+.wclose { position: sticky; top: 14px; float: right; margin: 14px 14px 0 0; z-index: 2; appearance: none; border: 0; cursor: pointer;
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.06); color: var(--fg); }
+.wclose:hover { background: rgba(0,0,0,.1); }
+html.wdlg-open { overflow: hidden; }
+@media (max-width: 760px) {
+  .wdlg { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .wdlg-in { padding: 20px 18px 28px; }
+}

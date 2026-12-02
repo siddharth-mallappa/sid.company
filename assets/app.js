@@ -83,6 +83,7 @@
       if (window.initProject) window.initProject(card, u.hash.slice(1));
       if (window.initGallery) window.initGallery(card);
       if (window.initPlayer) window.initPlayer(card);
+      if (window.initWcards) window.initWcards(card);
     }).catch(function () { location.href = href; });
   }
   function closeNow() {
