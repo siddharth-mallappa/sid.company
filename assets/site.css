@@ -839,3 +839,40 @@ html.wdlg-open { overflow: hidden; }
 .wcard:hover .wfit { transform: translateY(-3px) scale(1.025); }
 .wcard:hover .wfit img { box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 18px 44px rgba(0,0,0,.22); }
 @media (prefers-reduced-motion: reduce) { .wfit, .wframe::before { transition: none; } .wcard:hover .wfit { transform: none; } }
+
+/* ---------- CogitX logo construction (cover + Branding card) ----------
+   One 9s loop: grid → black square → the spark (epicenter of thought) → three crests traced, then filled → callouts.
+   Built from the logo's real paths; echoes of the crests drift behind on a grainy charcoal field. */
+.frame.cx { background: radial-gradient(120% 95% at 50% 15%, #2B2B33 0%, #1A1A1F 60%, #121215 100%); }
+.cx-anim { width: 100%; height: 100%; display: block; }
+.cx-anim * { animation-duration: 9s; animation-iteration-count: infinite; animation-fill-mode: both; animation-delay: var(--d, 0s); }
+.cx-anim .echo { fill: rgba(255,255,255,.12); animation-name: cx-echo; animation-timing-function: ease-in-out; }
+.cx-anim .grain { opacity: .07; mix-blend-mode: overlay; }
+.cx-anim .g { stroke: #fff; stroke-width: .6px; vector-effect: non-scaling-stroke; transform-box: fill-box; animation-name: cx-guide; animation-timing-function: cubic-bezier(.65,0,.35,1); }
+.cx-anim .g.h { transform-origin: 0 50%; --ax: scaleX(0); }
+.cx-anim .g.v { transform-origin: 50% 0; --ax: scaleY(0); }
+.cx-anim .sq { fill: #000; transform-box: fill-box; transform-origin: center; animation-name: cx-sq; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+.cx-anim .spark { fill: #fff; transform-box: fill-box; transform-origin: center; animation-name: cx-spark; animation-timing-function: cubic-bezier(.3,1.6,.5,1); }
+.cx-anim .pulse { fill: none; stroke: #fff; stroke-width: .6px; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation-name: cx-pulse; animation-timing-function: ease-out; }
+.cx-anim .ol { fill: none; stroke: #fff; stroke-width: .45; stroke-linejoin: round; stroke-dasharray: 1 1; animation-name: cx-trace; animation-timing-function: cubic-bezier(.45,0,.2,1); }
+.cx-anim .fl { fill: #C9C9CF; animation-name: cx-fill; animation-timing-function: ease; }
+.cx-anim .ld { fill: none; stroke: #fff; stroke-width: .6px; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1; animation-name: cx-lead; animation-timing-function: cubic-bezier(.45,0,.2,1); }
+.cx-anim .lb { animation-name: cx-label; animation-timing-function: ease; }
+.cx-anim .lb rect { fill: #fff; animation: none; }
+.cx-anim .lb text { font: 500 2.75px "JetBrains Mono", ui-monospace, monospace; fill: #000; letter-spacing: .02em; animation: none; }
+@keyframes cx-echo { 0% { opacity: 0; transform: translateY(4px); } 12% { opacity: 1; transform: translateY(0); } 88% { opacity: 1; transform: translateY(-2px); } 100% { opacity: 0; transform: translateY(-2px); } }
+@keyframes cx-guide { 0% { transform: var(--ax); opacity: .5; } 9% { transform: none; opacity: .5; } 88% { transform: none; opacity: .3; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes cx-sq { 0%, 7% { opacity: 0; transform: scale(.88); } 14% { opacity: 1; transform: scale(1); } 90% { opacity: 1; transform: scale(1); } 98%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes cx-spark { 0%, 15% { opacity: 0; transform: scale(0) rotate(-45deg); } 21% { opacity: 1; transform: scale(1.3) rotate(0); } 25% { transform: scale(1); } 90% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes cx-pulse { 0%, 20% { opacity: 0; transform: scale(.3); } 23% { opacity: .7; } 34%, 100% { opacity: 0; transform: scale(2.2); } }
+@keyframes cx-trace { 0%, 26% { stroke-dashoffset: 1; opacity: 0; } 26.5% { stroke-dashoffset: 1; opacity: 1; } 44% { stroke-dashoffset: 0; opacity: 1; } 52% { stroke-dashoffset: 0; opacity: 1; } 58%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes cx-fill { 0%, 45% { opacity: 0; } 53%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes cx-lead { 0%, 57% { stroke-dashoffset: 1; opacity: 0; } 57.5% { stroke-dashoffset: 1; opacity: .9; } 65% { stroke-dashoffset: 0; opacity: .9; } 90% { stroke-dashoffset: 0; opacity: .9; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes cx-label { 0%, 63% { opacity: 0; transform: translateX(-1.5px); } 69%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .cx-anim * { animation: none !important; }
+  .cx-anim .g { opacity: .3; } .cx-anim .ol, .cx-anim .pulse { opacity: 0; } .cx-anim .ld { stroke-dashoffset: 0; opacity: .9; }
+}
+/* animated covers inside work-card thumbnails fill the 16:9 tile */
+.wshot.tile.anim { display: block; }
+.wshot.tile.anim .frame { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; margin: 0; }
