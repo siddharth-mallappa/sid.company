@@ -1036,3 +1036,9 @@ html.wdlg-open { overflow: hidden; }
 /* solid card everywhere: WebKit doesn't blur behind a scrolling sheet, so translucency let the homepage ghost through */
 .card { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .card.news { background: var(--paper); }
+/* dark mode that follows the system setting (no data-theme) also gets the light arrow */
+@media (min-width: 761px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dismiss { cursor: url(/assets/back-cursor-dark.png) 16 16, w-resize;
+    cursor: -webkit-image-set(url(/assets/back-cursor-dark.png) 1x, url(/assets/back-cursor-dark@2x.png) 2x) 16 16, w-resize;
+    cursor: image-set(url(/assets/back-cursor-dark.png) 1x, url(/assets/back-cursor-dark@2x.png) 2x) 16 16, w-resize; }
+}
