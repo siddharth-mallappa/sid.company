@@ -3,7 +3,11 @@
   font-family: "Sid's Handwriting";
   src: url("/fonts/SidsHandwriting-VF.woff2") format("woff2-variations"), url("/fonts/SidsHandwriting-VF.woff2") format("woff2");
   font-weight: 300 800; font-style: normal; font-display: swap;
+  ascent-override: 90%; descent-override: 32%; line-gap-override: 0%;
 }
+/* same vertical metrics for whatever stands in while it loads, so the swap never nudges a line */
+@font-face { font-family: "Hand Fallback"; src: local("Marker Felt"), local("Comic Sans MS"), local("Arial"), local("Liberation Sans");
+  ascent-override: 90%; descent-override: 32%; line-gap-override: 0%; }
 :root {
   --bg: #F6EFBB;
   --fg: #1C1A14;
@@ -12,7 +16,7 @@
   --card: #EFE6AA;
   --accent: #2648D8;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
-  --hand: "Sid's Handwriting", "Marker Felt", cursive;
+  --hand: "Sid's Handwriting", "Hand Fallback", cursive;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --col: 46rem;
   color-scheme: light;
@@ -1053,3 +1057,22 @@ html.wdlg-open { overflow: hidden; }
 .rl-txt { background: var(--bg); padding: 6px 10px 8px; margin: -6px -10px 0; border-radius: 6px; box-shadow: 0 6px 18px -8px rgba(0,0,0,.12); }
 @media (max-width: 760px) { :root { --section-gap: 3.5rem; } .rl-cap { height: 0 !important; } }
 .lede { margin-top: var(--section-gap); }
+
+/* ---------- Idea → Repeat customer: one smooth line at the very top of the homepage ---------- */
+.ruler-top { margin: 40px 0 0; max-width: 46rem; }
+.ruler-top + .top { margin-top: var(--section-gap); }
+.ruler-top .rl-n.rl-end { font-size: 16px; white-space: nowrap; box-sizing: border-box; }
+.ruler-top .rl-n.rl-end:first-child { width: 3.4em; text-align: left; padding: 0 10px 0 0; }
+.ruler-top .rl-n.rl-end:last-child { width: 10.5em; text-align: left; padding: 0 0 0 10px; }
+.ruler-top .rl-row { cursor: default; }
+/* the hover caption floats over the header below, so give its text the page colour behind it */
+.ruler-top .rl-cap { z-index: 20; }
+@media (max-width: 760px) {
+  .ruler-top { margin-top: 32px; }
+  .ruler-top .rl-n.rl-end { font-size: 14px; }
+}
+/* reserve the shot's box before it loads: width = whichever limit bites first, height follows the ratio */
+.wfit img[style*="--r"] { width: min(82cqw, calc(74cqh * var(--r))); height: auto; aspect-ratio: var(--r); }
+.ruler-top .rl-n.rl-end { line-height: 20px; height: 20px; overflow: visible; }
+/* phones: the caption's description wraps to one or two lines; reserve two so the tags under it never jump */
+@media (max-width: 760px) { .ruler-top .rl-desc { display: block; min-height: calc(14px * 1.45 * 2); } }
