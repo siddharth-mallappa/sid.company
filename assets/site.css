@@ -1042,3 +1042,14 @@ html.wdlg-open { overflow: hidden; }
     cursor: -webkit-image-set(url(/assets/back-cursor-dark.png) 1x, url(/assets/back-cursor-dark@2x.png) 2x) 16 16, w-resize;
     cursor: image-set(url(/assets/back-cursor-dark.png) 1x, url(/assets/back-cursor-dark@2x.png) 2x) 16 16, w-resize; }
 }
+
+/* ---------- spacing: one rhythm between sections; the ruler caption floats instead of reserving space ---------- */
+:root { --section-gap: 4.5rem; }
+.sec, .lede + .sec, .ruler + * { margin-top: var(--section-gap); }
+.foot { margin-top: var(--section-gap); }
+.ruler { margin-top: 2.2em; z-index: 6; }
+.rl-cap { height: 0 !important; margin-top: 12px; }
+.rl-card { z-index: 6; }
+.rl-txt { background: var(--bg); padding: 6px 10px 8px; margin: -6px -10px 0; border-radius: 6px; box-shadow: 0 6px 18px -8px rgba(0,0,0,.12); }
+@media (max-width: 760px) { :root { --section-gap: 3.5rem; } .rl-cap { height: 0 !important; } }
+.lede { margin-top: var(--section-gap); }
