@@ -8,10 +8,10 @@ window.initProject = function (card, startHash) {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mqMobile = matchMedia('(max-width: 760px)');
   var bar = card.querySelector('.pbar');
-  var nav = bar.querySelector('.tabs');
-  var tabs = [].slice.call(nav.querySelectorAll('.tab'));
+  var nav = bar && bar.querySelector('.tabs');
+  var tabs = nav ? [].slice.call(nav.querySelectorAll('.tab')) : [];
   var secs = tabs.map(function (t) { return card.querySelector('#' + CSS.escape(t.dataset.id)); });
-  var modeEl = bar.querySelector('.mode');
+  var modeEl = bar && bar.querySelector('.mode');
 
   /* ---------- phones: swipe the sheet down to close ---------- */
   var sy = null, dy = 0;
@@ -25,6 +25,8 @@ window.initProject = function (card, startHash) {
     if (dy > 110) { card.style.transform = 'translateY(100%)'; setTimeout(function () { window.sheetClose && window.sheetClose(); }, 200); }
     else card.style.transform = '';
   });
+
+  if (!bar) return;   // cards without a section list (e.g. the newspaper layout) only need the swipe
 
   /* ---------- section tracking ---------- */
   function offset() { return mqMobile.matches ? (bar.getBoundingClientRect().height + 12) : 28; }

@@ -945,3 +945,59 @@ html.wdlg-open { overflow: hidden; }
   .card.two .pbar .tab { white-space: nowrap; }
   .card.two .side-intro { padding: 0; }
 }
+
+/* ---------- newspaper layout (trial: /work/cogitx-news/) ---------- */
+.card.news { display: block; }
+.card-main.np { max-width: 1240px; margin: 0 auto; padding: 32px clamp(24px, 4vw, 64px) 72px; }
+.np-mast { text-align: center; padding-bottom: 22px; border-bottom: 3px double var(--fg); margin-bottom: 36px; }
+.np-top { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg);
+  font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); }
+.np-title { margin: 22px 0 6px; font-family: var(--hand); font-weight: 700; font-size: clamp(56px, 9vw, 112px); line-height: 1; color: var(--fg); letter-spacing: -.01em; }
+.np-intro { max-width: 62ch; margin: 14px auto 0; font-size: 17px; line-height: 1.6; color: var(--fg); }
+.np-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; row-gap: 52px; align-items: start; }
+.np-story { min-width: 0; padding-top: 12px; border-top: 1px solid var(--fg); }
+.np-kicker { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.np-h { margin: 8px 0 0; font-weight: 500; letter-spacing: -.02em; line-height: 1.08; color: var(--fg); }
+.np-deck { margin: 10px 0 0; color: var(--muted); line-height: 1.55; }
+.np-vis { margin-top: 18px; }
+.np-vis .wgrid { margin-top: 0; }
+.np-tags { margin-top: 12px; justify-content: flex-start; }
+.np-tags:empty { display: none; }
+.np-story .wmeta, .np-story .wdesc { display: none; }
+/* sizes: say more → bigger */
+.np-lead { grid-column: span 8; }
+.np-lead .np-h { font-size: clamp(36px, 4.6vw, 60px); }
+.np-lead .np-deck { font-size: 19px; max-width: 46ch; }
+.np-side { grid-column: span 4; }
+.np-side .np-h { font-size: 26px; }
+.np-side .np-deck { font-size: 15px; }
+.np-spread { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 40px; }
+.np-spread > .np-kicker, .np-spread > .np-h, .np-spread > .np-deck, .np-spread > .np-tags { grid-column: 1; }
+.np-spread > .np-vis { grid-column: 2; grid-row: 1 / span 5; margin-top: 0; }
+.np-spread .np-h { font-size: 36px; }
+.np-spread .np-deck { font-size: 16px; }
+.np-spread .wgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.np-spread .wmeta { display: flex; margin-top: 10px; } .np-spread .wtitle { font-size: 14px; } .np-spread .wtags { display: none; }
+.np-mid { grid-column: span 6; }
+.np-mid .np-h { font-size: 30px; }
+.np-mid .np-deck { font-size: 16px; }
+.np-small { grid-column: span 3; }
+.np-small .np-h { font-size: 19px; }
+.np-small .np-deck { font-size: 14px; }
+.np-briefs { grid-column: span 3; }
+.np-briefs ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.np-briefs li { display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--faint); font-size: 14px; color: var(--muted); }
+.np-story:not(.np-spread) .wgrid { grid-template-columns: minmax(0, 1fr); }
+.np-fig { display: flex; align-items: baseline; gap: 18px; padding: 18px 0 6px; border-top: 1px solid var(--faint); }
+.np-fig b { font-size: clamp(96px, 12vw, 168px); font-weight: 500; line-height: .9; letter-spacing: -.05em; color: var(--fg); }
+.np-fig span { font-family: var(--hand); font-size: 26px; color: var(--muted); max-width: 9ch; line-height: 1.1; }
+.row.trial .yr { font-family: var(--mono); font-size: 12px; }
+@media (max-width: 900px) {
+  .np-grid { grid-template-columns: minmax(0, 1fr); }
+  .np-lead, .np-side, .np-spread, .np-mid, .np-small, .np-briefs { grid-column: 1; }
+  .np-spread { display: block; } .np-spread > .np-vis { margin-top: 18px; }
+  .np-spread .wgrid { grid-template-columns: minmax(0, 1fr); }
+  .np-top span:last-child { display: none; }
+}
+.np-title { margin-bottom: 18px; padding-bottom: 6px; line-height: 1.15; }
+.np-briefs li::before { content: none; }
