@@ -6,6 +6,14 @@
   // Hover effects that move layout (the back strip's peek) only respond after the pointer has really moved,
   // so a hover state left over from the unstyled first paint can't slide the card on load.
   document.addEventListener('pointermove', function () { document.documentElement.classList.add('pointer-live'); }, { once: true, passive: true });
+  // The back strip's peek is driven by a class rather than a CSS :has(:hover) check, which Safari doesn't always re-evaluate.
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType === 'mouse' && e.target.closest && e.target.closest('.dismiss')) document.documentElement.classList.add('dh');
+  });
+  document.addEventListener('pointerout', function (e) {
+    var d = e.target.closest && e.target.closest('.dismiss');
+    if (d && !(e.relatedTarget && d.contains(e.relatedTarget))) document.documentElement.classList.remove('dh');
+  });
   var root = document.documentElement;
   var mqMobile = matchMedia('(max-width: 760px)');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,7 +96,7 @@
   }
   function closeNow() {
     var card = document.querySelector('.card'); if (!card || busy) return;
-    busy = true; card.classList.add('leaving'); root.classList.remove('sheet-in');
+    busy = true; card.classList.add('leaving'); root.classList.remove('sheet-in', 'dh');
     setTimeout(function () {
       card.remove(); var d = document.querySelector('.dismiss'); if (d) d.remove();
       root.classList.remove('sheet-open'); delete root.dataset.view;
