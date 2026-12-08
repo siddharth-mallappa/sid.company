@@ -41,7 +41,7 @@
       .catch(function (e) { delete cache[path]; throw e; });
     return cache[path];
   }
-  function isWork(href) { try { var u = new URL(href, location.href); return u.origin === location.origin && /^\/(work|craft)\/[^/]+\/?$/.test(u.pathname); } catch (e) { return false; } }
+  function isWork(href) { try { var u = new URL(href, location.href); return u.origin === location.origin && /^\/(work|craft|writing)\/[^/]+\/?$/.test(u.pathname); } catch (e) { return false; } }
   function norm(p) { return p.replace(/\/?$/, '/'); }
 
   /* ---------- the homepage underneath ---------- */
