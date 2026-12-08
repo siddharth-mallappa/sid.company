@@ -1147,3 +1147,6 @@ html.wdlg-open { overflow: hidden; }
 /* direct loads: hold the dictionary block until its serif is ready; if it is slow, settle on the stand-in for good (never swap late) */
 html.dict-wait:not(.dict-ok) .dict { visibility: hidden; }
 html.dict-fb .dict { font-family: "Dict Serif Fallback", serif; }
+/* writing placeholder: listed, not linked */
+.rows .row.wrow.soon { cursor: default; color: var(--muted); }
+.soon-tag { font-size: 12px; font-style: italic; padding: 1px 6px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 7%, transparent); color: var(--muted); }
