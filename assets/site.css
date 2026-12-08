@@ -1150,3 +1150,7 @@ html.dict-fb .dict { font-family: "Dict Serif Fallback", serif; }
 /* writing placeholder: listed, not linked */
 .rows .row.wrow.soon { cursor: default; color: var(--muted); }
 .soon-tag { font-size: 12px; font-style: italic; padding: 1px 6px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 7%, transparent); color: var(--muted); }
+.closest { margin: 1rem 0 1.1rem; padding-left: 1.2em; max-width: 38rem; display: grid; gap: .5rem; }
+.closest li { color: var(--fg); }
+.dict-sense li { grid-template-columns: 1fr; }
+.dict-sense li::before { content: none; }
