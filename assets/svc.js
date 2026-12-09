@@ -7,6 +7,10 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = matchMedia('(hover: none)').matches;
 
+  // Product marketing: the cursor needs the word's width to drag to its far corner
+  var pmw = list.querySelector('[data-cat="pm"] .svc-w');
+  if (pmw) { var setW = function () { pmw.parentNode.style.setProperty('--w', pmw.offsetWidth + 'px'); }; setW(); if (document.fonts) document.fonts.ready.then(setW); }
+
   // Brand: split into letters; each tick, letters try on a colour, a texture or a typeface
   var brand = list.querySelector('[data-cat="brand"] .svc-w');
   var letters = [];
