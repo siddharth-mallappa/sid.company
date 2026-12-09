@@ -7,7 +7,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = matchMedia('(hover: none)').matches;
 
-  // Brand: split into letters, each with a handwritten twin that swaps in, a few at a time
+  // Brand: split into letters; each tick, letters try on a colour, a texture or a typeface
   var brand = list.querySelector('[data-cat="brand"] .svc-w');
   var letters = [];
   if (brand) {
@@ -16,8 +16,7 @@
       var l = document.createElement('span'); l.className = 'svc-l';
       l.innerHTML = '<span class="a"></span><span class="b" aria-hidden="true"></span>';
       l.firstChild.textContent = word[i];
-      l.lastChild.textContent = i % 2 ? word[i].toUpperCase() : word[i].toLowerCase();
-      l.lastChild.style.setProperty('--r', ((i * 37) % 7 - 3) + 'deg');
+      l.lastChild.textContent = word[i];
       brand.appendChild(l); letters.push(l);
     }
     brand.setAttribute('aria-label', word);
@@ -25,10 +24,14 @@
   var timer = null, step = 0;
   function shuffle() {
     step++;
-    letters.forEach(function (l, i) { l.classList.toggle('on', i === step % letters.length); });
+    letters.forEach(function (l, i) {
+      var r = (i * 5 + step * 7 + (step >> 1) * i) % 9;   // deterministic but lively
+      if (r < 6) { l.setAttribute('data-s', r); l.lastChild.textContent = (r + i) % 2 ? l.firstChild.textContent.toUpperCase() : l.firstChild.textContent.toLowerCase(); }
+      else l.removeAttribute('data-s');
+    });
   }
-  function brandOn() { if (reduce || timer) return; shuffle(); timer = setInterval(shuffle, 150); }
-  function brandOff() { clearInterval(timer); timer = null; letters.forEach(function (l) { l.classList.remove('on'); }); }
+  function brandOn() { if (reduce || timer) return; shuffle(); timer = setInterval(shuffle, 240); }
+  function brandOff() { clearInterval(timer); timer = null; letters.forEach(function (l) { l.removeAttribute('data-s'); }); }
 
   function on(el) {
     el.classList.add('on');
