@@ -1244,3 +1244,30 @@ html.dict-fb .dict { font-family: "Dict Serif Fallback", serif; }
   .sig { clip-path: none; transition: none; }
 }
 @media (max-width: 760px) { .d-gtm { transform: scale(.72); transform-origin: right center; } }
+
+/* ---------- Work, by type: value-led cards, tag filter ---------- */
+.ptags-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1.4rem; }
+.ptags-bar button { font: 500 12.5px/1 var(--sans, inherit); padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent); background: transparent; color: var(--muted); cursor: pointer; border-radius: 0; }
+.ptags-bar button:hover { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 30%, transparent); }
+.ptags-bar button.on { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+.pgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.4rem; }
+.pgrid li[hidden] { display: none; }
+.pcard { display: block; color: inherit; text-decoration: none; }
+.pframe { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--fg) 5%, var(--bg)) 0%, color-mix(in srgb, var(--fg) 11%, var(--bg)) 100%); }
+.pframe > img { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.pframe .panim, .pframe .plogo { position: absolute; inset: 0; display: block; }
+.pframe .panim > .frame { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.pframe .plogo { display: grid; place-items: center; }
+.pframe .plogo img { width: 22%; height: auto; }
+.pcard:hover .pframe > img { transform: scale(1.03); }
+.ptitle { display: block; margin-top: .75rem; font-size: 15.5px; font-weight: 500; line-height: 1.35; color: var(--fg); }
+.pcard:hover .ptitle { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.pt { display: flex; flex-wrap: wrap; gap: 5px; margin-top: .45rem; }
+.pt i { font-style: normal; font-size: 11.5px; line-height: 1; padding: 4px 6px; color: var(--muted); background: color-mix(in srgb, var(--fg) 6%, transparent); }
+@media (max-width: 760px) { .pgrid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .ptags-bar { flex-wrap: nowrap; overflow-x: auto; margin-right: -24px; padding-right: 24px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ptags-bar::-webkit-scrollbar { display: none; }
+  .ptags-bar button { flex: none; }
+}
